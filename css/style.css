@@ -252,6 +252,17 @@ main > #home.hero {
   background-position: center;
 }
 
+a.btn-primary {
+  display: inline-block;
+  color: var(--text-inverse);
+  text-decoration: none;
+}
+
+a.btn-primary:hover {
+  color: var(--text-inverse);
+  text-decoration: none;
+}
+
 @media (max-width: 768px) {
   .donation-banner {
     flex-direction: column;
