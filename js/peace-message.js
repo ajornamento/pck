@@ -27,15 +27,23 @@
         ? `<p class="mb-16">${item.summary}</p>`
         : '<p class="text-center text-secondary">전문 요약을 준비 중입니다.</p>';
 
-      const pdfHtml = item.pdf
-        ? `<a class="newsletter-pdf-link" href="../${item.pdf}" target="_blank" rel="noopener">원문 PDF 보기</a>`
-        : '';
+      const links = [];
+      if (item.url) {
+        links.push(`<a class="newsletter-pdf-link" href="${item.url}" target="_blank" rel="noopener">주교회의 원문 보기</a>`);
+      }
+      if (item.url_en) {
+        links.push(`<a class="newsletter-pdf-link" href="${item.url_en}" target="_blank" rel="noopener">영문 보기 (교황청)</a>`);
+      }
+      if (item.pdf) {
+        links.push(`<a class="newsletter-pdf-link" href="../${item.pdf}" target="_blank" rel="noopener">원문 PDF 보기</a>`);
+      }
+      const linkHtml = links.join(' · ');
 
       container.innerHTML = `
         <h2 class="section-title">${item.title}</h2>
         <p class="text-secondary mb-16">${item.pope} · ${item.year} · ${item.number} 세계 평화의 날 담화</p>
         ${summaryHtml}
-        ${pdfHtml}
+        ${linkHtml}
       `;
     })
     .catch(() => {
