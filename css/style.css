@@ -129,83 +129,90 @@ main > #home.hero {
   background-color: var(--bg-section);
 }
 
-/* ==================== HOME HERO SLIDESHOW ==================== */
+/* ==================== HOME HERO PHOTO ==================== */
 
 #home.hero {
-  position: relative;
-  overflow: hidden;
-  min-height: 460px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 32px;
 }
 
-.hero-slideshow {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
+.hero-photos {
+  display: grid;
+  max-width: 960px;
+  margin: 0 auto 24px;
 }
 
-.hero-track {
-  display: flex;
-  width: 400%;
-  height: 100%;
-  animation: hero-track-slide 24s infinite;
+/* the photos share one cell and cross-fade, 7s each (5 photos = 35s) */
+.hero-photo {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  animation: hero-photo-fade 35s infinite;
 }
 
-.hero-slide {
-  flex: 0 0 25%;
-  width: 25%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
+.hero-photo:nth-child(1) { animation-delay: -1.05s; }
+.hero-photo:nth-child(2) { animation-delay: 5.95s; }
+.hero-photo:nth-child(3) { animation-delay: 12.95s; }
+.hero-photo:nth-child(4) { animation-delay: 19.95s; }
+.hero-photo:nth-child(5) { animation-delay: 26.95s; }
 
-.hero-track .hero-slide:nth-child(1),
-.hero-track .hero-slide:nth-child(4) {
-  background-image: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)), url('../images/hero-1.svg');
-}
-
-.hero-track .hero-slide:nth-child(2) {
-  background-image: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)), url('../images/hero-2.svg');
-}
-
-.hero-track .hero-slide:nth-child(3) {
-  background-image: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)), url('../images/hero-3.png');
-  background-size: cover, contain;
-}
-
-@keyframes hero-track-slide {
-  0% { transform: translateX(0%); }
-  20% { transform: translateX(0%); }
-  25% { transform: translateX(-25%); }
-  45% { transform: translateX(-25%); }
-  50% { transform: translateX(-50%); }
-  70% { transform: translateX(-50%); }
-  75% { transform: translateX(-75%); }
-  95% { transform: translateX(-75%); }
-  100% { transform: translateX(-75%); }
+@keyframes hero-photo-fade {
+  0% { opacity: 0; }
+  3%, 20% { opacity: 1; }
+  23%, 100% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-track {
+  .hero-photo {
     animation: none;
-    transform: translateX(0%);
+  }
+
+  .hero-photo:first-child {
+    opacity: 1;
   }
 }
 
-.hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 800px;
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 8px;
 }
 
-.hero-content p {
-  color: var(--text-inverse);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+.hero-photo figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  text-align: right;
+  color: var(--text-secondary);
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  #home.hero {
+    padding: 16px;
+  }
+
+  /* 휴대폰에서는 사진을 화면 폭에 꽉 채움 */
+  .hero-photos {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+  }
+
+  .hero-photo img {
+    border-radius: 0;
+  }
+
+  .hero-photo figcaption {
+    padding: 0 16px;
+    text-align: center;
+  }
 }
 
 /* ==================== TWO COLUMN ==================== */
